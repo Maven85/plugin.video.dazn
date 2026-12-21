@@ -321,7 +321,7 @@ class Client:
             if data.get('odata.error', None):
                 self.errorHandler(data)
             else:
-                self.setToken(data['AuthToken'], data.get('Result', 'SignInError'))
+                self.setToken(data.get('AuthToken'), data.get('Result', 'SignInError'))
                 if self.plugin.get_setting('save_login') == 'true' and self.plugin.get_setting('token'):
                     self.credential.set_credentials(credentials['email'], credentials['password'])
         else:
@@ -351,8 +351,18 @@ class Client:
         if data.get('odata.error', None):
             self.signOut()
             self.errorHandler(data)
-        else:
+        elif not data:
+            # no json response (network or server error): keep the token, a
+            # sign out would also drop the device id and use up a device slot
+            self.plugin.log(f'[{self.plugin.addon_id}] refresh: empty response')
+            self.plugin.dialog_ok(self.plugin.get_resource('error_4005_ConnectionLost').get('text'))
+        elif data.get('AuthToken'):
             self.setToken(data['AuthToken'], data.get('Result', 'RefreshAccessTokenError'))
+        else:
+            # response without token, e.g. an expired session: sign in again
+            self.plugin.log(f'[{self.plugin.addon_id}] refresh: no AuthToken ({data.get("Result")}), signing in')
+            self.TOKEN = ''
+            self.signIn()
 
 
     def playableDevices(self):
@@ -444,8 +454,10 @@ class Client:
 
     def errorHandler(self, data):
         self.ERRORS += 1
-        msg = data['odata.error']['message']['value']
-        code = str(data['odata.error']['code'])
+        error = data.get('odata.error') or {}
+        message = error.get('message') or {}
+        msg = message.get('value', '') if isinstance(message, dict) else message
+        code = str(error.get('code', ''))
         self.plugin.log(f'[{self.plugin.addon_id}] version: {self.plugin.addon_version} country: {self.COUNTRY} language: {self.LANGUAGE} portability: {self.PORTABILITY}')
         self.plugin.log(f'[{self.plugin.addon_id}] error: {msg} ({code})')
 
