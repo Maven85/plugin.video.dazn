@@ -154,6 +154,11 @@ class Items:
         if item.CdnToken:
             listitem.setProperty('inputstream.adaptive.stream_params', item.CdnToken)
         listitem.setProperty('inputstream.adaptive.chooser_bandwidth_max', self.plugin.get_max_bw())
+        if kodi_version >= 21:
+            # inputstream.adaptive caps the live timeline at 4 hours by default
+            listitem.setProperty('inputstream.adaptive.manifest_config', dumps({
+                'timeshift_bufferlimit': self.plugin.get_timeshift_limit()
+            }))
         if context != 'play' and resolved:
             listitem.setArt(art)
             listitem = self.plugin.set_videoinfo(listitem, dict(title=name))

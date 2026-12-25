@@ -307,6 +307,23 @@
 						<heading>30022</heading>
 					</control>
 				</setting>
+				<setting id="timeshift_hours" type="string" label="30056" help="30057">
+					<level>0</level>
+					<default>4</default>
+					<constraints>
+						<options>
+							<option>4</option>
+							<option>6</option>
+							<option>8</option>
+							<option>10</option>
+							<option>12</option>
+							<option>24</option>
+						</options>
+					</constraints>
+					<control type="list" format="string">
+						<heading>30056</heading>
+					</control>
+				</setting>
 				<setting id="select_cdn" type="boolean" label="30023" help="">
 					<level>0</level>
 					<default>false</default>
