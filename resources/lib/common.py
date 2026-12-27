@@ -814,6 +814,15 @@ class Common():
         return self.max_bw
 
 
+    def get_timeshift_limit(self):
+        # Seconds. 4 hours is also the default of inputstream.adaptive
+        try:
+            hours = int(self.get_setting('timeshift_hours'))
+        except ValueError:
+            hours = 4
+        return hours * 60 * 60
+
+
     def get_kodi_version(self):
         return self.kodi_version
 

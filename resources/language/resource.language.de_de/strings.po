@@ -192,6 +192,14 @@ msgctxt "#30055"
 msgid "Select API endpoints manually"
 msgstr "API-Endpoints manuell auswählen"
 
+msgctxt "#30056"
+msgid "Live stream rewind time (hours)"
+msgstr "Rückspulzeit bei Livestreams (Stunden)"
+
+msgctxt "#30057"
+msgid "Length of the timeline for live streams. The player always shows the full value, even for shorter streams. Applies from the next stream start."
+msgstr "Länge der Zeitleiste bei Livestreams. Der Player zeigt immer den vollen Wert an, auch bei kürzeren Streams. Gilt ab dem nächsten Start eines Streams."
+
 msgctxt "#30214"
 msgid "Switch to Sport"
 msgstr "Zum Sport wechseln"
